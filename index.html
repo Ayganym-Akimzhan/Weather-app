@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Weather app</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      body {
+        display: flex;
+        padding: 70px;
+        position: relative;
+        flex-direction: column;
+        background-color: hsl(243, 96%, 9%);
+        font-family: sans-serif;
+      }
+      .page {
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+      }
+      .top {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .top-2 {
+        background-color: hsl(243, 23%, 24%);
+        height: 50px;
+        width: 150px;
+        color: hsl(0, 0%, 100%);
+        display: flex;
+        border-radius: 15px;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+      }
+      .heading {
+        color: hsl(0, 0%, 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 24px;
+        flex-direction: column;
+      }
+      .search {
+        background-color: hsl(243, 27%, 20%);
+        border-radius: 8px;
+        height: 40px;
+        align-items: center;
+        border: none;
+        width: 500px;
+        gap: 15px;
+        display: flex;
+      }
+      input {
+        color: white;
+      }
+      .blue-button {
+        background-color: hsl(233, 67%, 56%);
+        border-radius: 10px;
+        font-size: 23px;
+        height: 63px;
+        width: 150px;
+        border: none;
+        color: hsl(0, 0%, 100%);
+      }
+      .blue-button:hover {
+        background-color: hsl(0, 0%, 100%);
+        color: hsl(233, 67%, 56%);
+      }
+      input {
+        background-color: hsl(243, 27%, 20%);
+        border: none;
+        height: 40px;
+        width: 300px;
+
+        display: flex;
+        font-size: 20px;
+      }
+      .head {
+        display: flex;
+        gap: 10px;
+      }
+
+      .backgroundimg {
+        width: 900px;
+      }
+
+      .end {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+      }
+      .end-1 {
+        display: flex;
+        gap: 20px;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+      .temperature {
+        display: flex;
+        gap: 20px;
+      }
+
+      .temp {
+        background-color: hsl(243, 27%, 20%);
+        height: 130px;
+        width: 185px;
+
+        padding: 11px;
+        line-height: 20px;
+        border-radius: 15px;
+        color: hsl(0, 0%, 100%);
+        border: 1px solid hsl(243, 23%, 30%);
+      }
+      .medium {
+        position: relative;
+        width: 900px;
+      }
+
+      .backgroundimg {
+        width: 100%;
+        display: block;
+      }
+
+      .cityname {
+        position: absolute;
+        color: white;
+        top: 90px;
+        left: 40px;
+        font-size: 35px;
+        z-index: 3;
+      }
+
+      .citydate {
+        position: absolute;
+        color: gainsboro;
+        top: 160px;
+        left: 40px;
+        font-size: 18px;
+        z-index: 3;
+      }
+
+      .sun {
+        position: absolute;
+        top: 110px;
+        right: 210px;
+        width: 120px;
+        height: 120px;
+        z-index: 3;
+      }
+
+      .cityntemp {
+        position: absolute;
+        top: 90px;
+        right: 50px;
+        font-size: 60px;
+        color: white;
+        z-index: 3;
+      }
+
+      .temp p {
+        font-size: 20px;
+      }
+      .temp h3 {
+        font-size: 37px;
+        font-weight: 500;
+      }
+      .end-2 {
+        background-color: hsl(243, 27%, 20%);
+        height: 780px;
+        width: 320px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        border-radius: 20px;
+        color: hsl(0, 0%, 100%);
+        padding: 10px;
+      }
+      .forecast {
+        display: flex;
+        flex-direction: column;
+        color: hsl(0, 0%, 100%);
+        margin-top: 40px;
+        gap: 15px;
+      }
+      .days {
+        display: flex;
+        gap: 20px;
+      }
+      .day {
+        background-color: hsl(243, 27%, 20%);
+        height: 210px;
+        width: 109px;
+        border-radius: 10px;
+        border: 1px solid hsl(243, 23%, 30%);
+        display: flex;
+        flex-direction: column;
+
+        justify-content: center;
+      }
+      .day:hover {
+        filter: brightness(70%);
+      }
+      .day-text {
+        display: flex;
+        justify-content: space-around;
+      }
+      .week {
+        margin-left: 23px;
+      }
+      select {
+        background-color: hsl(243, 23%, 30%);
+        height: 30px;
+        width: 110px;
+        padding: 5px;
+        display: flex;
+        color: white;
+        justify-content: center;
+        align-items: center;
+        border-radius: 5px;
+      }
+      .end-top {
+        display: flex;
+        gap: 40px;
+        padding: 10px;
+      }
+      .time-of {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        justify-content: center;
+        margin-left: 10px;
+      }
+      .time {
+        background-color: hsl(243, 23%, 24%);
+        height: 60px;
+        width: 280px;
+        padding: 10px;
+        border-radius: 7px;
+        border: 1px solid hsl(243, 23%, 30%);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .time:hover {
+        filter: brightness(80%);
+      }
+      .icon-weather {
+        height: 45px;
+        width: 45px;
+      }
+      .time-1 {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      }
+      .settings {
+        display: none;
+      }
+      nav {
+        background-color: hsl(243, 27%, 20%);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        border-radius: 20px;
+        width: 200px;
+        z-index: 7;
+        position: absolute;
+        right: 100px;
+        top: 150px;
+      }
+      .s {
+        color: hsl(244, 6%, 57%);
+        padding-left: 20px;
+      }
+      .s2 {
+        background-color: hsl(243, 27%, 20%);
+        padding: 3px 20px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .ok {
+        display: none;
+      }
+      .s2:hover {
+        border-radius: 10px;
+        background-color: hsl(244, 17%, 31%);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <div class="top-1">
+        <img src="assets/images/logo.svg" />
+      </div>
+      <div class="top-2">
+        <img src="assets/images/icon-units.svg" />
+        Units
+        <img src="assets/images/icon-dropdown.svg" />
+      </div>
+    </div>
+
+    <nav class="nav settings">
+      <div class="s2">
+        <h4>Switch to imperial</h4>
+      </div>
+      <div class="s">
+        <p>Temperature</p>
+      </div>
+      <div class="s2">
+        <h4>Celsius(°C)</h4>
+        <img class="ok" src="assets/images/icon-checkmark.svg" />
+      </div>
+      <div class="s2">
+        <h4>Fahrenheit(°F)</h4>
+        <img class="ok" src="assets/images/icon-checkmark.svg" />
+      </div>
+      <div class="s">
+        <p>Wind speed</p>
+      </div>
+      <div class="s2">
+        <h4>km/h</h4>
+        <img class="ok" src="assets/images/icon-checkmark.svg" />
+      </div>
+      <div class="s2">
+        <h4>mph</h4>
+        <img class="ok" src="assets/images/icon-checkmark.svg" />
+      </div>
+      <div class="s">
+        <p>Precipitation</p>
+      </div>
+      <div class="s2">
+        <h4>Milimetres(mm)</h4>
+        <img class="ok" src="assets/images/icon-checkmark.svg" />
+      </div>
+      <div class="s2">
+        <h4>Inches(in)</h4>
+        <img class="ok" src="assets/images/icon-checkmark.svg" />
+      </div>
+    </nav>
+    <div class="page">
+      <div class="heading">
+        <h1>How's the sky looking today?</h1>
+        <div class="head">
+          <fieldset class="search">
+            <img
+              style="width: 30px; height: 30px"
+              src="assets/images/icon-search.svg"
+            />
+            <input
+              class="inputsmt"
+              type="text"
+              placeholder="Search for a place.."
+            />
+          </fieldset>
+          <button class="blue-button">Search</button>
+        </div>
+      </div>
+      <div class="end" style="display: flex">
+        <div class="end-1">
+          <div class="medium">
+            <img class="backgroundimg" src="assets/images/bg-today-large.svg" />
+
+            <h2 class="cityname">Berlin ,Germany</h2>
+            <p class="citydate">Tuesday.aug 5.2025</p>
+            <img class="sun" src="assets/images/icon-sunny.webp" />
+            <h1 class="cityntemp">20°</h1>
+          </div>
+          <div class="temperature">
+            <div class="temp">
+              <p>Feels Like</p>
+              <h3 class="feels">64°</h3>
+            </div>
+            <div class="temp">
+              <p>Humidity</p>
+              <h3 class="humidity">46%</h3>
+            </div>
+            <div class="temp">
+              <p>Wind</p>
+              <h3 class="wind">14 km/h</h3>
+            </div>
+            <div class="temp">
+              <p>Precipitation</p>
+              <h3 class="prec">0 mm</h3>
+            </div>
+          </div>
+          <div
+            class="forecast"
+            style="display: flex; flex-direction: column; gap: 10px"
+          >
+            <span style="font-weight: 600"> Daily forecast</span>
+            <div class="days">
+              <div class="day">
+                <span class="week"> Tue</span>
+                <img class="icon" src="assets/images/icon-rain.webp" />
+                <div class="day-text">
+                  <span> 20°</span>
+                  <span> 14°</span>
+                </div>
+              </div>
+              <div class="day">
+                <span class="week"> Wed</span>
+                <img class="icon" src="assets/images/icon-drizzle.webp" />
+                <div class="day-text">
+                  <span> 21°</span>
+                  <span> 15°</span>
+                </div>
+              </div>
+              <div class="day">
+                <span class="week"> Thu</span>
+                <img class="icon" src="assets/images/icon-sunny.webp" />
+                <div class="day-text">
+                  <span> 24°</span>
+                  <span> 14°</span>
+                </div>
+              </div>
+              <div class="day">
+                <span class="week"> Fri</span>
+                <img class="icon" src="assets/images/icon-partly-cloudy.webp" />
+                <div class="day-text">
+                  <span> 25°</span>
+                  <span> 13°</span>
+                </div>
+              </div>
+              <div class="day">
+                <span class="week"> Sat</span>
+                <img class="icon" src="assets/images/icon-storm.webp" />
+                <div class="day-text">
+                  <span> 21°</span>
+                  <span> 15°</span>
+                </div>
+              </div>
+              <div class="day">
+                <span class="week"> Sun</span>
+                <img class="icon" src="assets/images/icon-snow.webp" />
+                <div class="day-text">
+                  <span> 25°</span>
+                  <span> 16°</span>
+                </div>
+              </div>
+              <div class="day">
+                <span class="week"> Mon</span>
+                <img class="icon" src="assets/images/icon-fog.webp" />
+                <div class="day-text">
+                  <span> 24°</span>
+                  <span> 15°</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="end-2">
+          <div class="end-top">
+            <span style="font-weight: 600; margin-left: 10px; margin-top: 8px">
+              Hourly forecast</span
+            >
+            <select>
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesdya</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+            </select>
+          </div>
+          <div class="time-of">
+            <div class="time">
+              <div class="time-1">
+                <img
+                  class="icon-weather"
+                  src="assets/images/icon-overcast.webp"
+                />
+                <span>3 PM</span>
+              </div>
+              <div class="time-2">20°</div>
+            </div>
+            <div class="time">
+              <div class="time-1">
+                <img
+                  class="icon-weather"
+                  src="assets/images/icon-partly-cloudy.webp"
+                />
+                <span>4 PM</span>
+              </div>
+              <div class="time-2">20°</div>
+            </div>
+            <div class="time">
+              <div class="time-1">
+                <img class="icon-weather" src="assets/images/icon-sunny.webp" />
+                <span>5 PM</span>
+              </div>
+              <div class="time-2">20°</div>
+            </div>
+            <div class="time">
+              <div class="time-1">
+                <img
+                  class="icon-weather"
+                  src="assets/images/icon-overcast.webp"
+                />
+                <span>6 PM</span>
+              </div>
+              <div class="time-2">19°</div>
+            </div>
+            <div class="time">
+              <div class="time-1">
+                <img class="icon-weather" src="assets/images/icon-snow.webp" />
+                <span>7 PM</span>
+              </div>
+              <div class="time-2">18°</div>
+            </div>
+            <div class="time">
+              <div class="time-1">
+                <img class="icon-weather" src="assets/images/icon-fog.webp" />
+                <span>8 PM</span>
+              </div>
+              <div class="time-2">18°</div>
+            </div>
+            <div class="time">
+              <div class="time-1">
+                <img class="icon-weather" src="assets/images/icon-snow.webp" />
+                <span>9 PM</span>
+              </div>
+              <div class="time-2">17°</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const topBtn = document.querySelector(".top-2");
+
+      const nav = document.querySelector("nav");
+      const options = document.querySelectorAll(".s2");
+      const check = document.querySelector(".ok");
+
+      topBtn.addEventListener("click", function () {
+        nav.classList.toggle("settings");
+        topBtn.style.border = "2px solid white";
+      });
+      // короче бул чтобы птичка урылу ушин
+      options.forEach(function (option) {
+        option.addEventListener("click", function () {
+          const checkIcon = option.querySelector(".ok");
+          if (checkIcon) {
+            checkIcon.style.display = "block";
+          }
+        });
+      });
+
+      let searchBtn = document.querySelector(".blue-button");
+      let cityInput = document.querySelector(".inputsmt");
+
+      let cityName = document.querySelector(".cityname");
+      let cityTemp = document.querySelector(".cityntemp");
+      let humidity = document.querySelector(".humidity");
+      let wind = document.querySelector(".wind");
+      let prec = document.querySelector(".prec");
+      let feels = document.querySelector(".feels");
+
+      var hourlyTemps = document.querySelectorAll(".time-2");
+
+      searchBtn.addEventListener("click", function () {
+        var city = cityInput.value;
+
+        if (city === "") {
+          alert("Please enter a city name");
+          return;
+        }
+
+        // 1️⃣ Get coordinates from city name
+        fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + city)
+          .then(function (response) {
+            return response.json();
+          })
+          .then(function (data) {
+            if (!data.results) {
+              alert("City not found");
+              return;
+            }
+
+            var latitude = data.results[0].latitude;
+            var longitude = data.results[0].longitude;
+            var country = data.results[0].country;
+
+            cityName.textContent = city + ", " + country;
+
+            // 2️⃣ Get weather from your API
+            fetch(
+              "https://api.open-meteo.com/v1/forecast?latitude=" +
+                latitude +
+                "&longitude=" +
+                longitude +
+                "&hourly=temperature_2m,relativehumidity_2m,precipitation,windspeed_10m&current_weather=true",
+            )
+              .then(function (response) {
+                return response.json();
+              })
+              .then(function (weatherData) {
+                // Current temperature
+                cityTemp.textContent =
+                  weatherData.current_weather.temperature + "°C";
+
+                // Feels like (just using same temp for beginner level)
+                feels.textContent =
+                  weatherData.current_weather.temperature + "°C";
+
+                // Hourly data
+                var temps = weatherData.hourly.temperature_2m;
+                var hum = weatherData.hourly.relativehumidity_2m;
+                var windSpeed = weatherData.hourly.windspeed_10m;
+                var precipitation = weatherData.hourly.precipitation;
+
+                humidity.textContent = hum[0] + "%";
+                wind.textContent = windSpeed[0] + " km/h";
+                prec.textContent = precipitation[0] + " mm";
+
+                // Update hourly forecast (first 7 hours)
+                for (var i = 0; i < hourlyTemps.length; i++) {
+                  hourlyTemps[i].textContent = temps[i] + "°C";
+                }
+              });
+          });
+      });
+    </script>
+  </body>
+</html>
